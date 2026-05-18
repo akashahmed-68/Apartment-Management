@@ -1,0 +1,25 @@
+{
+  "name": "Dwellio - Apartment Management",
+  "short_name": "Dwellio",
+  "description": "Comprehensive apartment building management platform",
+  "theme_color": "#4b5563",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/dwellio.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/dwellio.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

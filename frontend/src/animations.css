@@ -1,0 +1,638 @@
+/* ============================================
+   MODERN ANIMATIONS & MICRO-INTERACTIONS
+   ============================================ */
+
+/* Enhanced CSS Variables for Animations */
+:root {
+  /* Animation Durations */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.25s;
+  --duration-slow: 0.35s;
+  --duration-slower: 0.5s;
+
+  /* Animation Easings */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Enhanced Shadows */
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+  --shadow-float: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-press: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+  40%, 43% { transform: translateY(-8px); }
+  70% { transform: translateY(-4px); }
+  90% { transform: translateY(-2px); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0%, 7% { transform: rotateZ(0); }
+  15% { transform: rotateZ(-15deg); }
+  20% { transform: rotateZ(10deg); }
+  25% { transform: rotateZ(-10deg); }
+  30% { transform: rotateZ(6deg); }
+  35% { transform: rotateZ(-4deg); }
+  40%, 100% { transform: rotateZ(0); }
+}
+
+/* ============================================
+   ENHANCED LAYOUT ANIMATIONS
+   ============================================ */
+
+/* App Wrapper with Stagger Animation */
+.app-wrapper {
+  animation: fadeIn var(--duration-slow) var(--ease-out-cubic);
+  will-change: opacity;
+}
+
+/* App Sidebar */
+.app-sidebar {
+  transform: translateX(-100%);
+  transition: transform var(--duration-normal) var(--ease-out-cubic);
+  will-change: transform;
+}
+
+.app-sidebar.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 992px) {
+  .app-sidebar {
+    transform: translateX(0);
+  }
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration-normal) var(--ease-out-cubic);
+  z-index: 999;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Header Animation */
+.app-header {
+  animation: fadeInDown var(--duration-normal) var(--ease-out-cubic);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Content Animation */
+.app-content {
+  animation: fadeInUp var(--duration-slow) var(--ease-out-cubic) 0.1s both;
+  will-change: opacity, transform;
+}
+
+/* ============================================
+   ENHANCED SIDEBAR ANIMATIONS
+   ============================================ */
+
+.sidebar-nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left var(--duration-slow) var(--ease-out-cubic);
+}
+
+.sidebar-nav-item:hover::before {
+  left: 100%;
+}
+
+.sidebar-nav-item:hover {
+  transform: translateX(4px);
+}
+
+.sidebar-nav-item.active {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.sidebar-nav-item .nav-icon {
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.sidebar-nav-item:hover .nav-icon {
+  transform: scale(1.1);
+}
+
+.sidebar-nav-badge {
+  animation: pulse 2s infinite;
+}
+
+/* ============================================
+   ENHANCED CARD ANIMATIONS
+   ============================================ */
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: all var(--duration-normal) var(--ease-out-cubic);
+  will-change: transform;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-normal) var(--ease-out-cubic);
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-float);
+}
+
+.stat-card-icon {
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.stat-card:hover .stat-card-icon,
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.stat-card-value {
+  transition: color var(--duration-normal) var(--ease-out-cubic);
+}
+
+.stat-card:hover .stat-card-value {
+  color: var(--primary);
+}
+
+/* Card Stagger Animation */
+.row .col-6:nth-child(1) .stat-card { animation: fadeInUp var(--duration-normal) var(--ease-out-cubic) 0s both; }
+.row .col-6:nth-child(2) .stat-card { animation: fadeInUp var(--duration-normal) var(--ease-out-cubic) 0.1s both; }
+.row .col-6:nth-child(3) .stat-card { animation: fadeInUp var(--duration-normal) var(--ease-out-cubic) 0.2s both; }
+.row .col-6:nth-child(4) .stat-card { animation: fadeInUp var(--duration-normal) var(--ease-out-cubic) 0.3s both; }
+
+/* Card Stagger Animation — col:nth-child variants */
+.col:nth-child(1) .stat-card { animation-delay: 0ms; }
+.col:nth-child(2) .stat-card { animation-delay: 100ms; }
+.col:nth-child(3) .stat-card { animation-delay: 200ms; }
+.col:nth-child(4) .stat-card { animation-delay: 300ms; }
+
+/* ============================================
+   ENHANCED BUTTON ANIMATIONS
+   ============================================ */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: all 0.2s var(--ease-out-cubic);
+  will-change: transform;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s var(--ease-out-cubic), 
+              height 0.35s var(--ease-out-cubic);
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-press);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  transition-duration: 0.1s;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Floating Action Button */
+.btn-fab {
+  transition: all 0.2s var(--ease-spring);
+}
+
+.btn-fab:hover {
+  transform: rotate(90deg);
+  box-shadow: var(--shadow-float);
+}
+
+/* ============================================
+   ENHANCED FORM ANIMATIONS
+   ============================================ */
+
+.form-control,
+.form-select {
+  position: relative;
+  transition: all var(--duration-normal) var(--ease-out-cubic);
+}
+
+.form-control:focus,
+.form-select:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+}
+
+.form-label {
+  transition: all var(--duration-normal) var(--ease-out-cubic);
+}
+
+.form-control:focus + .form-label,
+.form-select:focus + .form-label {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   ENHANCED TABLE ANIMATIONS
+   ============================================ */
+
+.table tbody tr {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+  transform: translateX(4px);
+  box-shadow: -3px 0 0 var(--primary);
+}
+
+/* ============================================
+   ENHANCED MODAL ANIMATIONS
+   ============================================ */
+
+.modal.fade .modal-dialog {
+  transform: scale(0.8) translateY(-50px);
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* ============================================
+   ENHANCED DROPDOWN ANIMATIONS
+   ============================================ */
+
+.dropdown-menu {
+  transform: translateY(-10px) scale(0.95);
+  opacity: 0;
+  transition: all var(--duration-normal) var(--ease-out-cubic);
+}
+
+.dropdown-menu.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.dropdown-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.dropdown-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left var(--duration-normal) var(--ease-out-cubic);
+}
+
+.dropdown-item:hover::before {
+  left: 100%;
+}
+
+/* ============================================
+   LOADING ANIMATIONS
+   ============================================ */
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  will-change: transform;
+}
+
+.loading-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.loading-skeleton::after,
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+  animation: shimmer 1.5s infinite;
+  will-change: transform;
+}
+
+/* ============================================
+   PAGE TRANSITION ANIMATIONS
+   ============================================ */
+
+.page-header {
+  animation: fadeInDown var(--duration-normal) var(--ease-out-cubic);
+}
+
+.page-title {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width var(--duration-slow) var(--ease-out-cubic) 0.3s;
+}
+
+.page-header:hover .page-title::after {
+  width: 100%;
+}
+
+/* ============================================
+   NOTIFICATION ANIMATIONS
+   ============================================ */
+
+.header-notif-dot {
+  animation: pulse 2s infinite;
+}
+
+.alert {
+  animation: slideInRight var(--duration-normal) var(--ease-out-cubic);
+}
+
+/* ============================================
+   RESPONSIVE ANIMATIONS
+   ============================================ */
+
+@media (max-width: 991px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .app-sidebar.open {
+    animation: slideInLeft var(--duration-normal) var(--ease-out-cubic);
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY & REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   HOVER EFFECTS FOR INTERACTIVE ELEMENTS
+   ============================================ */
+
+.cursor-pointer {
+  transition: transform var(--duration-fast) var(--ease-out-cubic);
+}
+
+.cursor-pointer:hover {
+  transform: scale(1.02);
+}
+
+/* Avatar Hover Effects */
+.avatar {
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Badge Animations */
+.badge {
+  transition: transform 0.15s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+
+.scroll-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-out-cubic);
+  will-change: opacity, transform;
+}
+
+.scroll-fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   ENHANCED FOCUS STATES
+   ============================================ */
+
+.btn:focus,
+.form-control:focus,
+.form-select:focus,
+a:focus,
+select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   MICRO-INTERACTIONS
+   ============================================ */
+
+.sidebar-nav-item:active {
+  transform: translateX(2px) scale(0.98);
+}
+
+.stat-card:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ============================================
+   ENHANCED VISUAL FEEDBACK
+   ============================================ */
+
+.success-feedback {
+  animation: bounce var(--duration-slower) var(--ease-spring);
+}
+
+.error-feedback {
+  animation: wiggle var(--duration-slower) var(--ease-out-cubic);
+}
+
+.loading-feedback {
+  animation: pulse 1.5s infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   HERO FLOAT ANIMATION
+   ============================================ */
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
